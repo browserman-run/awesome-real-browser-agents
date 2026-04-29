@@ -1,0 +1,55 @@
+{
+  "run": {
+    "started_at": "2026-04-29T16:40:00Z",
+    "completed_at": "2026-04-29T16:50:00Z",
+    "agent": "browserman-crm-hygiene-operator",
+    "status": "completed"
+  },
+  "scope": {
+    "crm_view_url": "https://crm.example.com/views/stale-contacts",
+    "allowed_sites": ["crm.example.com", "linkedin.com", "company websites"],
+    "max_records": 2,
+    "approval_required_actions": ["update_field", "add_internal_note", "merge_records", "assign_owner", "trigger_sequence", "export_records"]
+  },
+  "records": [
+    {
+      "record_id": "CRM-1007",
+      "record_url": "https://crm.example.com/contacts/CRM-1007",
+      "record_type": "contact",
+      "name": "Alex Rivera",
+      "proposed_changes": [
+        {
+          "field": "title",
+          "current_value": "Growth Manager",
+          "proposed_value": "Head of Growth",
+          "reason": "Public profile shows updated role.",
+          "confidence": "medium",
+          "risk": "low",
+          "evidence": [
+            {
+              "url": "https://linkedin.com/in/example-alex-rivera",
+              "summary": "Profile headline lists Head of Growth at ExampleCo.",
+              "excerpt": "Head of Growth @ ExampleCo"
+            }
+          ]
+        }
+      ],
+      "status": "queued_for_approval"
+    }
+  ],
+  "approval_queue": [
+    {
+      "record_id": "CRM-1007",
+      "requested_action": "update_field:title",
+      "reason": "Evidence suggests the CRM title is stale.",
+      "evidence_urls": ["https://linkedin.com/in/example-alex-rivera"],
+      "return_route": "https://crm.example.com/contacts/CRM-1007",
+      "risk": "field_update"
+    }
+  ],
+  "state_handoff": {
+    "browser_state": "Left CRM contact CRM-1007 open. No fields saved. No exports or outreach triggered.",
+    "open_items": ["https://crm.example.com/contacts/CRM-1007"],
+    "warnings": ["Sample receipt uses fictional URLs. Replace with real approved sources during operation."]
+  }
+}
