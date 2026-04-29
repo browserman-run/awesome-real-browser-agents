@@ -54,6 +54,7 @@ Useful links:
 | [Social Listening](workflows/social-listening/) | Finds repeated questions, complaints, and language across social/community surfaces | marketing, support, product |
 | [Logged-in SaaS Ops](workflows/logged-in-saas-ops/) | Lets an agent work inside tools such as CRM, CMS, support inbox, analytics, and admin dashboards | ops, support, growth |
 | [Support Inbox Approval Queue](workflows/support-inbox-approval-queue/) | Triages support tickets, drafts replies, and queues refunds/sends/account changes for human approval with receipts | support, ops, CX |
+| [Lead Research with a Real Browser](workflows/lead-research-real-browser/) | Researches prospects across approved logged-in tools and public sources, then hands off sourced lead briefs before outreach | sales, growth, founders |
 
 ## Quick start
 

@@ -1,0 +1,75 @@
+{
+  "run": {
+    "started_at": "2026-04-29T13:20:00Z",
+    "completed_at": "2026-04-29T13:32:00Z",
+    "agent": "browserman-lead-research-operator",
+    "status": "completed"
+  },
+  "scope": {
+    "target_segment": "B2B SaaS teams with visible support or workflow automation needs",
+    "input_source": "https://crm.example.com/views/new-saas-leads",
+    "allowed_sites": [
+      "crm.example.com",
+      "linkedin.com",
+      "company websites",
+      "news.google.com"
+    ],
+    "max_leads": 3,
+    "approval_required_actions": [
+      "send_email",
+      "send_dm",
+      "connect_request",
+      "edit_crm",
+      "export_lead_list"
+    ]
+  },
+  "leads": [
+    {
+      "lead_id": "LEAD-2048",
+      "name": "Jordan Lee",
+      "company": "Acme SupportOps",
+      "role": "Head of Operations",
+      "profile_url": "https://linkedin.com/in/example-jordan-lee",
+      "company_url": "https://example.com",
+      "fit_score": 8,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "url": "https://example.com/careers/support-ops-manager",
+          "summary": "Company is hiring for support operations and mentions inbox triage and CRM hygiene.",
+          "excerpt": "Own support inbox workflows, CRM updates, and customer escalation process."
+        },
+        {
+          "url": "https://crm.example.com/leads/LEAD-2048",
+          "summary": "CRM note says team is evaluating AI workflow tooling this quarter.",
+          "excerpt": "Interested in automation, but concerned about auditability and approvals."
+        }
+      ],
+      "pain_hypothesis": "Likely needs safer support/CRM automation with approval gates and receipts.",
+      "draft_outreach": "Saw you are hiring around support ops and CRM workflow ownership. BrowserMan is focused on delegated browser workflows where agents can gather context and draft work, while approvals stay explicit for customer-visible or account-changing actions.",
+      "suggested_next_action": "Review draft and decide whether to send a short intro email.",
+      "approval_required": true
+    }
+  ],
+  "approval_queue": [
+    {
+      "lead_id": "LEAD-2048",
+      "requested_action": "send_intro_email_draft",
+      "reason": "Outbound message is customer/prospect-visible and should be human-approved.",
+      "evidence_urls": [
+        "https://example.com/careers/support-ops-manager",
+        "https://crm.example.com/leads/LEAD-2048"
+      ],
+      "risk": "outreach"
+    }
+  ],
+  "state_handoff": {
+    "browser_state": "Left CRM lead view open. No messages sent. No CRM fields edited. No export performed.",
+    "open_items": [
+      "https://crm.example.com/leads/LEAD-2048"
+    ],
+    "warnings": [
+      "Sample receipt uses fictional URLs. Replace with real approved sources during operation."
+    ]
+  }
+}

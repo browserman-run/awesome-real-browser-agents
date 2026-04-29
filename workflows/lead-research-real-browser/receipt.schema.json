@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lead Research Real Browser Receipt",
+  "type": "object",
+  "required": ["run", "scope", "leads", "approval_queue", "state_handoff"],
+  "properties": {
+    "run": {
+      "type": "object",
+      "required": ["started_at", "completed_at", "agent", "status"],
+      "properties": {
+        "started_at": { "type": "string" },
+        "completed_at": { "type": "string" },
+        "agent": { "type": "string" },
+        "status": { "enum": ["completed", "partial", "failed"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["target_segment", "input_source", "allowed_sites", "max_leads", "approval_required_actions"],
+      "properties": {
+        "target_segment": { "type": "string" },
+        "input_source": { "type": "string" },
+        "allowed_sites": { "type": "array", "items": { "type": "string" } },
+        "max_leads": { "type": "integer" },
+        "approval_required_actions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "leads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lead_id", "name", "company", "profile_url", "fit_score", "confidence", "evidence", "suggested_next_action"],
+        "properties": {
+          "lead_id": { "type": "string" },
+          "name": { "type": "string" },
+          "company": { "type": "string" },
+          "role": { "type": "string" },
+          "profile_url": { "type": "string" },
+          "company_url": { "type": "string" },
+          "fit_score": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "confidence": { "enum": ["low", "medium", "high"] },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["url", "summary"],
+              "properties": {
+                "url": { "type": "string" },
+                "summary": { "type": "string" },
+                "excerpt": { "type": "string" }
+              }
+            }
+          },
+          "pain_hypothesis": { "type": "string" },
+          "draft_outreach": { "type": "string" },
+          "suggested_next_action": { "type": "string" },
+          "approval_required": { "type": "boolean" }
+        }
+      }
+    },
+    "approval_queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lead_id", "requested_action", "reason", "evidence_urls"],
+        "properties": {
+          "lead_id": { "type": "string" },
+          "requested_action": { "type": "string" },
+          "reason": { "type": "string" },
+          "evidence_urls": { "type": "array", "items": { "type": "string" } },
+          "risk": { "enum": ["outreach", "crm_edit", "data_export", "enrichment", "other"] }
+        }
+      }
+    },
+    "state_handoff": {
+      "type": "object",
+      "required": ["browser_state", "open_items", "warnings"],
+      "properties": {
+        "browser_state": { "type": "string" },
+        "open_items": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
