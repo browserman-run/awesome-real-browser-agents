@@ -1,0 +1,64 @@
+{
+  "run": {
+    "started_at": "2026-04-29T14:30:00Z",
+    "completed_at": "2026-04-29T14:40:00Z",
+    "agent": "browserman-cms-draft-operator",
+    "status": "completed"
+  },
+  "scope": {
+    "cms_url": "https://cms.example.com",
+    "target_url": "https://cms.example.com/editor/posts/456",
+    "source_url": "https://docs.example.com/briefs/browser-agent-article",
+    "allowed_sites": ["cms.example.com", "docs.example.com", "assets.example.com"],
+    "approval_required_actions": ["publish", "schedule", "update_live_page", "change_slug", "change_canonical", "upload_media", "delete_or_unpublish"]
+  },
+  "draft": {
+    "title": "Browser agents should be auditable, not undetectable",
+    "slug": "browser-agents-auditable-not-undetectable",
+    "status": "draft_saved",
+    "editor_url": "https://cms.example.com/editor/posts/456",
+    "preview_url": "https://cms.example.com/preview/posts/456"
+  },
+  "changed_fields": [
+    {
+      "field": "body",
+      "summary": "Inserted final edited draft from source document."
+    },
+    {
+      "field": "meta_description",
+      "summary": "Added concise search description from brief."
+    }
+  ],
+  "validation": {
+    "checks": [
+      { "name": "title", "status": "pass", "notes": "Matches source brief." },
+      { "name": "slug", "status": "warn", "notes": "Slug changed from original; approval recommended before publish." },
+      { "name": "canonical", "status": "pass", "notes": "Canonical points to primary blog URL." },
+      { "name": "links", "status": "pass", "notes": "No broken links visible in preview." },
+      { "name": "image_alt_text", "status": "warn", "notes": "Hero image alt text should be reviewed." }
+    ],
+    "warnings": [
+      "Slug changed; do not publish until reviewed.",
+      "Hero image alt text needs human review."
+    ]
+  },
+  "approval_queue": [
+    {
+      "requested_action": "publish_draft",
+      "reason": "Publishing is externally visible and should be approved after preview review.",
+      "risk": "publish",
+      "source_context": {
+        "source_thread_id": "content-task-456",
+        "agent_id": "cms-draft-agent",
+        "browser_session_id": "browser-session-abc",
+        "return_route": "https://cms.example.com/editor/posts/456"
+      },
+      "rollback_path": "If published incorrectly, revert to previous revision from CMS history. Do not delete automatically."
+    }
+  ],
+  "state_handoff": {
+    "browser_state": "Draft saved. Preview tab open. Publish button was not clicked.",
+    "open_items": ["https://cms.example.com/editor/posts/456", "https://cms.example.com/preview/posts/456"],
+    "warnings": ["Sample receipt uses fictional URLs. Replace with real CMS URLs during operation."]
+  }
+}

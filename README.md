@@ -55,6 +55,7 @@ Useful links:
 | [Logged-in SaaS Ops](workflows/logged-in-saas-ops/) | Lets an agent work inside tools such as CRM, CMS, support inbox, analytics, and admin dashboards | ops, support, growth |
 | [Support Inbox Approval Queue](workflows/support-inbox-approval-queue/) | Triages support tickets, drafts replies, and queues refunds/sends/account changes for human approval with receipts | support, ops, CX |
 | [Lead Research with a Real Browser](workflows/lead-research-real-browser/) | Researches prospects across approved logged-in tools and public sources, then hands off sourced lead briefs before outreach | sales, growth, founders |
+| [CMS Draft / Publish Gate](workflows/cms-draft-publish-gate/) | Prepares CMS drafts, validates metadata, and queues publish/update/delete actions for approval with source-context receipts | marketing, content, ops |
 
 ## Quick start
 

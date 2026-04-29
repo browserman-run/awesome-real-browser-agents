@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CMS Draft Publish Gate Receipt",
+  "type": "object",
+  "required": ["run", "scope", "draft", "changed_fields", "validation", "approval_queue", "state_handoff"],
+  "properties": {
+    "run": {
+      "type": "object",
+      "required": ["started_at", "completed_at", "agent", "status"],
+      "properties": {
+        "started_at": { "type": "string" },
+        "completed_at": { "type": "string" },
+        "agent": { "type": "string" },
+        "status": { "enum": ["completed", "partial", "failed"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["cms_url", "target_url", "allowed_sites", "approval_required_actions"],
+      "properties": {
+        "cms_url": { "type": "string" },
+        "target_url": { "type": "string" },
+        "source_url": { "type": "string" },
+        "allowed_sites": { "type": "array", "items": { "type": "string" } },
+        "approval_required_actions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "draft": {
+      "type": "object",
+      "required": ["title", "status", "editor_url"],
+      "properties": {
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "status": { "type": "string" },
+        "editor_url": { "type": "string" },
+        "preview_url": { "type": "string" }
+      }
+    },
+    "changed_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field", "summary"],
+        "properties": {
+          "field": { "type": "string" },
+          "summary": { "type": "string" },
+          "before": { "type": "string" },
+          "after": { "type": "string" }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["checks", "warnings"],
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "status"],
+            "properties": {
+              "name": { "type": "string" },
+              "status": { "enum": ["pass", "warn", "fail", "not_checked"] },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "approval_queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["requested_action", "reason", "risk", "source_context"],
+        "properties": {
+          "requested_action": { "type": "string" },
+          "reason": { "type": "string" },
+          "risk": { "enum": ["publish", "metadata", "media", "delete", "settings", "other"] },
+          "source_context": {
+            "type": "object",
+            "properties": {
+              "source_thread_id": { "type": "string" },
+              "agent_id": { "type": "string" },
+              "browser_session_id": { "type": "string" },
+              "return_route": { "type": "string" }
+            }
+          },
+          "rollback_path": { "type": "string" }
+        }
+      }
+    },
+    "state_handoff": {
+      "type": "object",
+      "required": ["browser_state", "open_items", "warnings"],
+      "properties": {
+        "browser_state": { "type": "string" },
+        "open_items": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
