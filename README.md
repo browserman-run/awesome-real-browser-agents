@@ -53,6 +53,7 @@ Useful links:
 | [Ecommerce Product Research](workflows/ecommerce-product-research/) | Collects product titles, prices, claims, reviews, and marketplace trends | ecommerce, DTC, marketplace teams |
 | [Social Listening](workflows/social-listening/) | Finds repeated questions, complaints, and language across social/community surfaces | marketing, support, product |
 | [Logged-in SaaS Ops](workflows/logged-in-saas-ops/) | Lets an agent work inside tools such as CRM, CMS, support inbox, analytics, and admin dashboards | ops, support, growth |
+| [Support Inbox Approval Queue](workflows/support-inbox-approval-queue/) | Triages support tickets, drafts replies, and queues refunds/sends/account changes for human approval with receipts | support, ops, CX |
 
 ## Quick start
 

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Support Inbox Approval Queue Receipt",
+  "type": "object",
+  "required": ["run", "scope", "tickets", "approval_queue", "state_handoff"],
+  "properties": {
+    "run": {
+      "type": "object",
+      "required": ["started_at", "completed_at", "agent", "status"],
+      "properties": {
+        "started_at": { "type": "string" },
+        "completed_at": { "type": "string" },
+        "agent": { "type": "string" },
+        "status": { "enum": ["completed", "partial", "failed"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["inbox_url", "allowed_sites", "max_tickets", "approval_required_actions"],
+      "properties": {
+        "inbox_url": { "type": "string" },
+        "allowed_sites": { "type": "array", "items": { "type": "string" } },
+        "max_tickets": { "type": "integer" },
+        "approval_required_actions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "tickets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ticket_id", "ticket_url", "classification", "urgency", "confidence", "evidence", "proposed_response", "status"],
+        "properties": {
+          "ticket_id": { "type": "string" },
+          "ticket_url": { "type": "string" },
+          "customer": { "type": "string" },
+          "classification": { "type": "string" },
+          "urgency": { "enum": ["low", "medium", "high", "urgent"] },
+          "confidence": { "enum": ["low", "medium", "high"] },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["url", "summary"],
+              "properties": {
+                "url": { "type": "string" },
+                "summary": { "type": "string" },
+                "excerpt": { "type": "string" }
+              }
+            }
+          },
+          "proposed_response": { "type": "string" },
+          "approval_required": { "type": "boolean" },
+          "approval_reason": { "type": "string" },
+          "status": { "enum": ["drafted", "queued_for_approval", "needs_human", "skipped"] }
+        }
+      }
+    },
+    "approval_queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ticket_id", "requested_action", "reason", "risk", "evidence_urls"],
+        "properties": {
+          "ticket_id": { "type": "string" },
+          "requested_action": { "type": "string" },
+          "reason": { "type": "string" },
+          "risk": { "enum": ["customer_visible", "financial", "destructive", "account_change", "data_export", "other"] },
+          "evidence_urls": { "type": "array", "items": { "type": "string" } },
+          "rollback_path": { "type": "string" }
+        }
+      }
+    },
+    "state_handoff": {
+      "type": "object",
+      "required": ["browser_state", "open_items", "warnings"],
+      "properties": {
+        "browser_state": { "type": "string" },
+        "open_items": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
