@@ -117,6 +117,62 @@ Receipts are the answer to:
 > What did the agent actually touch, decide, skip, or leave behind?
 
 
+
+## Capability metadata for tools and servers
+
+When a workflow depends on an external tool, MCP server, browser script, or plugin, do not treat installation as trust. A README, star count, or package name is not a permission model.
+
+Each tool should have inspectable capability metadata before it is used in a workflow:
+
+```json
+{
+  "tool_id": "crm-update-tool",
+  "description": "Reads CRM records and proposes field-level updates.",
+  "can_touch": [
+    "crm.example.com/contacts/*"
+  ],
+  "read_actions": [
+    "read_contact",
+    "read_company",
+    "read_activity_history"
+  ],
+  "write_actions": [
+    "propose_field_update",
+    "add_internal_note"
+  ],
+  "approval_required": [
+    "save_field_update",
+    "merge_records",
+    "export_records",
+    "trigger_outreach"
+  ],
+  "forbidden": [
+    "delete_record",
+    "edit_billing_fields",
+    "change_permissions"
+  ],
+  "receipt_fields": [
+    "record_url",
+    "field",
+    "before",
+    "after",
+    "evidence_urls",
+    "approval_id"
+  ]
+}
+```
+
+Capability metadata should be boring and explicit. It should answer:
+
+- What accounts, sessions, sites, or records can this tool touch?
+- Which actions are read-only?
+- Which actions can write or mutate state?
+- Which actions always require approval?
+- Which actions are forbidden?
+- What receipt does the tool leave behind?
+
+For browser workflows, this is especially important because a single browser session may already contain broad logged-in authority. Install should imply inspectable delegation, not blind trust.
+
 ## Approval chains: source context and inherited scope
 
 Some workflows involve more than one agent, tool, thread, or browser session. That makes approvals harder. A generic “Approve” button is not enough if the reviewer cannot tell where the request came from or where execution will return.
@@ -169,6 +225,7 @@ Before shipping a workflow example, answer these questions:
 - [ ] Which sites or surfaces are allowed?
 - [ ] What is read-only by default?
 - [ ] What is explicitly forbidden?
+- [ ] Do external tools/scripts declare capability metadata?
 
 ### Gates
 
