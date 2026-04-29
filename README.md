@@ -6,7 +6,7 @@ Real-browser agents are useful when the work requires logged-in websites, dynami
 
 This repo collects copy-paste prompts, source maps, workflow templates, and examples for agents that need to operate across the real web.
 
-> The core idea: give the agent browser access, make it collect evidence first, then let it summarize or act.
+> The core idea: give the agent scoped browser access, make it collect evidence first, then require approval and a receipt before risky actions.
 
 ## Why real-browser agents?
 
@@ -33,6 +33,18 @@ It is designed for delegated browser access:
 - scoped permissions,
 - audit trails,
 - one-click revoke.
+
+## Safety model: scope, gates, receipts
+
+Real-browser agents are not only reading pixels. When they use logged-in apps, they are operating inside delegated authority. Treat the browser session like a capability.
+
+Each workflow in this repo should make three boundaries explicit:
+
+1. **Scope** — which browser session, websites, tabs, records, queues, or drafts the agent may inspect.
+2. **Gates** — which actions require human approval before execution, such as send, publish, refund, export, merge, delete, update-live, or trigger-outreach.
+3. **Receipts** — what the agent hands back after the run: source URLs, changed fields, proposed actions, approvals requested, skipped risky actions, and state left behind.
+
+The goal is not an invisible agent that clicks faster. The goal is an auditable workflow that a human can review, approve, revoke, and resume.
 
 You can use BrowserMan from agents through MCP, HTTP API, optimized site scripts, or higher-level orchestrators such as [OpenClaw](https://openclaw.ai).
 
@@ -128,11 +140,19 @@ Every claim should have a source URL or be clearly marked as inference.
 
 Do not paste passwords or cookies into prompts. Use delegated access and revoke it when done.
 
-### 4. Keep workflows small
+### 4. Gate risky actions
+
+Reading, drafting, and collecting evidence can often run quickly. Sending, publishing, refunding, exporting, deleting, merging, or updating live records should be explicit approval boundaries.
+
+### 5. Produce a receipt
+
+A useful agent run leaves a handoff artifact: what it inspected, what it changed or proposed, what still needs approval, and what state the browser/app was left in.
+
+### 6. Keep workflows small
 
 Start with one brand, one market, three competitors, or ten source pages. Expand once the loop is reliable.
 
-### 5. Separate collection from analysis
+### 7. Separate collection from analysis
 
 A good workflow has at least two phases: collect raw evidence, then synthesize patterns and recommend action.
 
@@ -144,6 +164,7 @@ Please keep examples practical and evidence-based. Avoid generic “AI will auto
 
 ## Related reading
 
+- [Browser agents should be auditable, not undetectable](https://blog.browserman.run/blog/browser-agents-should-be-auditable-not-undetectable/)
 - [How to Build an AI Agent for Market Research with a Real Browser](https://blog.browserman.run/blog/ai-agent-market-research-real-browser/)
 - [Build a Daily Brand Radar Agent with OpenClaw and BrowserMan](https://blog.browserman.run/blog/daily-brand-radar-agent-openclaw-browserman/)
 - [用 OpenClaw 和 BrowserMan 搭一个每天 8 点汇报的品牌雷达 Agent](https://blog.browserman.run/zh/blog/daily-brand-radar-agent-openclaw-browserman/)
