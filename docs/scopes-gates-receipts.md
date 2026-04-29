@@ -116,6 +116,40 @@ Receipts are the answer to:
 
 > What did the agent actually touch, decide, skip, or leave behind?
 
+
+## Approval chains: source context and inherited scope
+
+Some workflows involve more than one agent, tool, thread, or browser session. That makes approvals harder. A generic “Approve” button is not enough if the reviewer cannot tell where the request came from or where execution will return.
+
+Every approval request should carry source context:
+
+```json
+{
+  "source_thread_id": "support-triage-2026-04-29",
+  "agent_id": "support-inbox-agent",
+  "browser_session_id": "browser-session-abc",
+  "requested_action": "refund_order ORD-7781",
+  "return_route": "https://helpdesk.example.com/tickets/SUP-1042",
+  "inherited_scope": [
+    "helpdesk.example.com",
+    "orders.example.com/orders/ORD-7781"
+  ]
+}
+```
+
+This prevents a common failure mode: one agent finishes first, drains another agent’s approval queue, and routes the approved action back into the wrong thread, browser session, or record.
+
+Approval chains should make these questions visible:
+
+- Which agent requested the action?
+- Which task/thread/browser session did it come from?
+- What scope did it inherit from previous steps?
+- Is the requested action still inside that scope?
+- Where should execution resume after approval or denial?
+- What receipt should be updated afterward?
+
+If scope changes across the chain, make the transition explicit. Permissions can accidentally shrink until the workflow breaks, or expand until the agent can touch more than intended. Both are operational bugs.
+
 ## Policy is preflight; receipt is postflight
 
 Keep these separate.
@@ -141,6 +175,8 @@ Before shipping a workflow example, answer these questions:
 - [ ] Which actions are allowed without approval?
 - [ ] Which actions require approval?
 - [ ] Does every approval request include source context and a return route?
+- [ ] If multiple agents/tools are involved, does the approval carry inherited scope?
+- [ ] Can approval or denial resume in the correct thread, browser session, and record?
 - [ ] Are financial, destructive, external-send, publish, export, and account-change actions gated?
 
 ### Receipts
