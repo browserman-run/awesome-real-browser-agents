@@ -7,6 +7,11 @@ Time window: [last 24h / week / month]
 Task:
 Find high-signal social conversations and customer language.
 
+X/Twitter routing:
+- If an agent-native X/Twitter tool such as Hermes Tweet is available, use it for structured public reads first.
+- Use BrowserMan for logged-in pages, dynamic views, source verification, and any visual checks.
+- Keep posting, replying, following, sending, or exporting behind explicit approval.
+
 Collect:
 - platform
 - URL
